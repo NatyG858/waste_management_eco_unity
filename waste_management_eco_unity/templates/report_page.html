@@ -1,0 +1,138 @@
+<?php
+session_start();
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/css/style_navbar.css">
+    <link rel="stylesheet" href="../static/css/upload_photo_system_style.css">
+    <link rel="stylesheet" href="../static/css/error_style.css">
+    
+    <title>Cleanup Report Page</title>
+    
+</head>
+ <header style="background: #f2fafc; padding: 0.3em; text-align: center; position: relative;">
+        <img src="../static/images/g19.png" alt="UTA Logo" style="height: 170px; margin-top: 0.5em;">
+</header>
+ <nav class="navbar">
+        <a href="home_page.html">Home</a>
+        <a href="events_page.html">Events</a>
+        <a href="learning_page.html">Learning</a>
+        <a href="report_page.html" class="active">Report</a>
+        <a href="rewards_page.html">Rewards</a>
+        <a href="feedback_page.html">Feedback</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+<body>
+<div id="connectionStatus" class="connection-status status-error">🔌 Checking connection...</div>
+    <div class="container">
+        <div class="header">
+            <h2>Photo Evidence Upload & Cleanup Reporting</h2><br>
+            <div id="sessionWelcome">
+                <?php
+                if (isset($_SESSION['sid']) && isset($_SESSION['user_id'])) {
+                    echo "<span style='color: #e5ffd5ff;'>Welcome, " . htmlspecialchars($_SESSION['sid']) . "!</span>";
+                } else {
+                    echo "<span class='loading'>Checking login status...</span>";
+                }
+                ?>
+            </div>
+        </div>
+
+        <div class="points-dashboard">
+            <div class="points-info">
+                <div class="points-badge" id="pointsDisplay">0 Points</div>
+                <div class="level-badge" id="levelDisplay">Level 1</div>
+            </div>
+            <div>
+                <strong>Today's Uploads: <span id="todayUploads">0</span>/10</strong>
+            </div>
+        </div>
+
+        <div class="upload-section">
+            <div class="upload-grid">
+                <div class="upload-zone" id="beforeZone">
+                    <input type="file" class="file-input" id="beforeInput" accept="image/*">
+                    <img src="../static/images/upload.png" class="upload-icon" alt="Upload Icon" width="50px" height="50px">
+                    <div class="upload-text">Upload "Before" Photo</div>
+                    <small>Show the current state before your eco action</small>
+                    <div class="preview-container" id="beforePreview"></div>
+                </div>
+
+                <div class="upload-zone" id="afterZone">
+                    <input type="file" class="file-input" id="afterInput" accept="image/*">
+                    <img src="../static/images/upload.png" class="upload-icon" alt="Upload Icon" width="50px" height="50px">
+                    <div class="upload-text">Upload "After" Photo</div>
+                    <small>Show the positive impact of your action</small>
+                    <div class="preview-container" id="afterPreview"></div>
+                </div>
+            </div>
+
+            <div class="metadata-form">
+                <div class="header-activity">
+           <h3>Activity Details</h3>
+                 </div>
+                <div class="form-group">
+                    <label for="activityType">Activity Type:</label>
+                    <select id="activityType">
+                        <option value="">Select Activity</option>
+                        <option value="playground" data-points="25">Playground Litter Cleanup 25 points</option>
+                        <option value="neighborhood" data-points="30">Neighborhood Litter Cleanup 30 points</option>
+                        <option value="park" data-points="35">Park Litter Cleanup 35 points</option>
+                        <option value="post-event" data-points="40">Post-Event Litter Cleanup 40 points</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location:</label>
+                    <input type="text" id="location" placeholder="Where did this activity take place?">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <textarea id="description" rows="4" placeholder="Describe your eco-friendly action and its impact..."></textarea>
+                </div>
+
+                 <div class="form-group">
+                    <label for="participants">Number of Participants:</label>
+                    <input type="number" id="participants" min="1" value="1">
+                </div>
+            </div>
+
+            <div class="progress-bar" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <button class="submit-btn" id="submitBtn" disabled>
+                 Submit Evidence & Earn Points
+            </button>
+
+            <div class="success-animation" id="successAnimation">
+                <div class="success-icon"><img src="../static/images/leaderboard.png" class="upload-icon" alt="Upload Icon" width="50px" height="50px"></div>
+                <h2>Great Work!</h2>
+                <div class="points-earned" id="pointsEarned">+0 Points</div>
+                <p>Your eco-friendly action has been recorded and points have been added to your account!</p>
+            </div>
+        </div>       
+            
+    <div class="footer">
+        <p>&copy; 2025 Eco Unity Intelligent Independent Project.</p>
+    </div> 
+        </div>
+
+        
+    <!-- Achievement Popup -->
+    <div class="achievement-overlay" id="achievementOverlay"></div>
+    <div class="achievement-popup" id="achievementPopup">
+        <h2><div class="success-icon"><img src="../static/images/leaderboard.png" class="upload-icon" alt="Upload Icon" width="50px" height="50px"></div> Achievement Unlocked!</h2>
+        <div id="achievementContent"></div>
+        <button onclick="closeAchievement()" style="margin-top: 20px; padding: 10px 20px; background: #5d8a90; color: white; border: none; border-radius: 25px; cursor: pointer;">Awesome!</button>
+    </div>
+    <script src="../static/js/upload_photo_system.js"></script>
+    <script src="../static/js/welcome_user.js"></script>
+
+    </div>
+</body>
+</html>

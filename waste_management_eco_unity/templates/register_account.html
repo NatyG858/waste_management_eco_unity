@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../static/css/style_register_ac.css">
+    <title>Register Account</title>
+</head>
+<body>
+
+<div class="register-container">
+    <img src="../static/images/g19.png" alt="UTA Logo" style="height: 200px; margin-top: 0.5em; display: block; margin-left: auto; margin-right: auto;">
+        <h3>Welcome to the Registration Page!</h3> 
+        <div class="register-form">
+    <form action = "../php/register_account.php" method="post">
+
+    <label for="username"><b>Full Name</b></label>
+    <input type="text" id="username" name="username" placeholder="Enter your full name..">
+
+    <label for="email"><b>Email</b></label>
+    <input type="text" id="email" name="email" placeholder="Enter your email..">
+
+    <label for="password"><b>Password</b></label>
+    <input type="password" id="password" name="password" placeholder="Enter your password..">
+
+    <label for="user_type"><b>Role</b></label>
+    <select id="user_type" name="user_type">
+        <option value="user">User</option>
+        <option value="admin">Admin</option> 
+    </select>
+   <button type="submit">Register</button>
+   <h4>Already have an account?</h4>
+    <button type="button" onclick="window.location.href='login_page.html'">Go to Login</button>
+  </form>   
+</div>  
+
+
+
+</div>
+</div>  

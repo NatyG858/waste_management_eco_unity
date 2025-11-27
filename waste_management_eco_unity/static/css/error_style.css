@@ -1,0 +1,22 @@
+ .error { color: #e74c3c; font-weight: bold; padding: 10px; background: #fadbd8; border-radius: 5px; margin: 10px 0; }
+        .success { color: #27ae60; font-weight: bold; padding: 10px; background: #d5f4e6; border-radius: 5px; margin: 10px 0; }
+        .loading { color: #3498db; font-style: italic; }
+        .connection-status { position: fixed; top: 10px; right: 10px; padding: 5px 10px; border-radius: 3px; font-size: 12px; z-index: 1000; }
+        .status-ok { background: #27ae60; color: white; }
+        .status-error { background: #e74c3c; color: white; }
+        .notification { 
+            position: fixed; 
+            top: 50px; 
+            right: 10px; 
+            padding: 10px 15px; 
+            border-radius: 5px; 
+            color: white; 
+            z-index: 1000; 
+            max-width: 300px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .notification.success { background: #27ae60; }
+        .notification.error { background: #e74c3c; }
+        .notification:hover { opacity: 0.9; transform: translateX(-5px); }

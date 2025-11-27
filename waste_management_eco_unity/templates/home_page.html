@@ -1,0 +1,118 @@
+<?php
+session_start();
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../static/css/style_navbar.css">
+    <link rel="stylesheet" href="../static/css/style_home.css">
+    <link rel="stylesheet" href="../static/css/main_style.css">
+    <link rel="stylesheet" href="../static/css/error_style.css">
+    <title>Home Page</title>
+</head>
+    
+<body>
+<div id="connectionStatus" class="connection-status status-error">🔌 Checking connection...</div>
+ <header style="background: #f2fafc; padding: 0.3em; text-align: center; position: relative;">
+        <img src="../static/images/g19.png" alt="UTA Logo" style="height: 170px; margin-top: 0.5em;"><br>
+        
+</header>
+    <nav class="navbar">
+        <a href="home_page.html" class="active">Home</a>
+        <a href="events_page.html">Events</a>
+        <a href="learning_page.html">Learning</a>
+        <a href="report_page.html">Report</a>
+        <a href="rewards_page.html">Rewards</a>
+        <a href="feedback_page.html">Feedback</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+    <div class="container">
+        <div class="header">
+            <h2>Chatbot Assistance, Photo Gallery and News</h2><br>
+            <div id="sessionWelcome">
+                <?php
+                if (isset($_SESSION['sid']) && isset($_SESSION['user_id'])) {
+                    echo "<span style='color: #e5ffd5ff;'>Welcome, " . htmlspecialchars($_SESSION['sid']) . "!</span>";
+                } else {
+                    echo "<span class='loading'>Checking login status...</span>";
+                }
+                ?>
+            </div>
+        </div><br>
+        <h4>Photo Gallery</h4>
+        <div class="section">
+            <div class="pictures">
+                <img src="../static/images/clean_event_1.png" alt="Picture 1">
+                <img src="../static/images/cleaning_3.png" alt="Picture 3">
+            </div>
+        </div>
+
+        <div class="section-info">
+            <h3>News</h3><br>
+            <ul class="section-news">
+                <li>New, eco-friendly recycling bins have been thoughtfully installed throughout 
+                    the park to encourage sustainability and responsible waste disposal. 
+                    These bins are <span id="dots">...</span><span id="more">clearly marked with distinct labels for different types of recyclable materials,
+                    including paper, plastics, and metals, making it easier for visitors 
+                    to contribute to the park's environmental efforts.</span><br><br>
+<button onclick="myFunction()" id="myBtn">Read more</button></li><br>
+<script>
+function myFunction() {
+  var dots = document.getElementById("dots");
+  var moreText = document.getElementById("more");
+  var btnText = document.getElementById("myBtn");
+
+  if (dots.style.display === "none") {
+    dots.style.display = "inline";
+    btnText.innerHTML = "Read more"; 
+    moreText.style.display = "none";
+    btnText.classList.remove("expanded");
+  } else {
+    dots.style.display = "none";
+    btnText.innerHTML = "Read less"; 
+    moreText.style.display = "inline";
+    btnText.classList.add("expanded");
+  }
+}
+</script>
+<ul class="section-news1"></ul>
+
+            <li>Discover our exciting new rewards program designed exclusively for our dedicated volunteers!
+                    We appreciate your hard work and commitment, and to show our gratitude,
+                    we’ve curated a selection of <span id="dots1">...</span><span id="more1">enticing benefits. 
+                    From exclusive discounts on local businesses to special recognition events, there’s something for everyone.</span><br><br>
+<button onclick="myFunction1()" id="myBtn1">Read more</button></li> 
+<script>
+function myFunction1() {
+  var dots1 = document.getElementById("dots1");
+  var moreText1 = document.getElementById("more1");
+  var btnText1 = document.getElementById("myBtn1");
+
+  if (dots1.style.display === "none") {
+    dots1.style.display = "inline";
+    btnText1.innerHTML = "Read more"; 
+    moreText1.style.display = "none";
+    btnText1.classList.remove("expanded");
+  } else {
+    dots1.style.display = "none";
+    btnText1.innerHTML = "Read less"; 
+    moreText1.style.display = "inline";
+    btnText1.classList.add("expanded");
+  }
+}
+</script>
+</ul>
+    </div>
+        <div class="chatbot-button">
+
+            <a href="chatbot.html" class="chatbot-link"><img src="../static/images/minichatbot2.png" alt="Chatbot Icon" style="height: 150px;"></a>
+        </div>
+<div class="footer">
+        <p>&copy; 2025 Eco Unity Intelligent Independent Project.</p>
+    </div> 
+
+ <script src="../static/js/welcome_user.js"></script>
+        
+</body>
+</html>

@@ -1,0 +1,38 @@
+.navbar {
+            background: #7f9c96;
+            padding: 1em;
+            display: flex;
+            gap: 2em;
+            border-bottom: #274442 solid 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            margin-bottom: 1em;
+            font-family: Arial, sans-serif;
+            font-size: 1.2em;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            border-radius: 0 0 8px 8px;
+        
+        }
+ .navbar a {
+             color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+            
+        }
+.navbar a:hover {
+            color: #274442;
+        }  
+.navbar a.active {
+            text-decoration: underline;
+            color: #1f2c2b;
+        }
+ .navbar a:not(.active) {
+           text-decoration: none;
+           color: white;
+        }
+        
